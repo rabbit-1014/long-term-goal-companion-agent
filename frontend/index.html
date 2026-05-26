@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>长期目标陪跑 Agent Demo</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">Long-term Goal Companion</p>
+        <h1 id="page-title">长期目标陪跑 Agent</h1>
+        <p class="intro-copy">
+          输入你现在的状态、问题或下一步困惑，系统会返回一轮低风险的陪跑回应。
+        </p>
+      </section>
+
+      <section class="chat-panel" aria-label="陪跑对话">
+        <div id="messages" class="messages" aria-live="polite">
+          <div class="empty-state">
+            <span class="empty-kicker">Demo</span>
+            <p>可以试试：“我今天不想学了，帮我开始一下”。</p>
+          </div>
+        </div>
+
+        <div id="error" class="error-message" role="alert" hidden>
+          本轮处理失败，请稍后再试。
+        </div>
+
+        <form id="turn-form" class="composer" autocomplete="off">
+          <label class="sr-only" for="user-input">输入你的问题</label>
+          <textarea
+            id="user-input"
+            name="user-input"
+            rows="3"
+            placeholder="写下你现在想推进的事..."
+            required
+          ></textarea>
+          <div class="composer-footer">
+            <span class="hint">Enter 发送，Shift + Enter 换行</span>
+            <button id="send-button" type="submit">发送</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
